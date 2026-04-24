@@ -1,0 +1,25 @@
+<div class="toolbar">
+  <div class="left view-mode">
+    {% if settings.show_filter == 'toolbar' %}
+    <button class="collection-filter-btn">Refine by<span class="icon-drop"></span></button>
+    {% endif %}
+    <a class="grid" href="grid" title="Grid view">Grid</a>  
+    <a class="list active" href="list" title="List view">List</a>
+  </div>
+
+  {% if settings.addthis_code %}
+  <div class="right">
+    <button class="collection-sharing-btn">Share<span class="icon-drop"></span></button>    
+  </div>
+  {% endif %}
+  
+  <div class="collection-sharing-panel" style="display:none">
+    {{ settings.addthis_code }}
+  </div>
+  
+  {% if settings.show_filter == 'toolbar' %}
+  <div class="collection-filter-panel" style="display:none">       
+    {% include 'filter-collections' %}
+  </div>
+  {% endif %}
+</div>

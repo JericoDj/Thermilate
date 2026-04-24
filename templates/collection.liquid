@@ -1,0 +1,142 @@
+{% comment %}
+  Modernized Collection Page Template
+{% endcomment %}
+
+{% if settings.collection_results_per_page != blank %}
+  {% assign product_per_page = settings.collection_results_per_page %}
+{% else %}
+  {% assign product_per_page = 12 %}
+{% endif %}
+
+{% paginate collection.products by product_per_page %}
+  {% assign hero_image = collection.image | default: collection.products.first.featured_image %}
+
+  <section class="bg-[#FAFAF8] py-16 lg:py-24">
+    <div class="max-w-[1440px] mx-auto px-4 lg:px-8">
+      <div class="max-w-4xl">
+        <span class="inline-block bg-[#D12B0E]/10 text-[#D12B0E] text-[10px] font-bold uppercase tracking-[0.2em] px-4 py-1.5 rounded-full mb-6">
+          Catalog
+        </span>
+        <h1 class="text-4xl lg:text-6xl font-bold text-[#090939] leading-tight mb-8">
+          {{ collection.title }}
+        </h1>
+        <div class="text-slate-500 text-lg lg:text-xl leading-relaxed prose prose-slate">
+          {% if collection.description != blank %}
+            {{ collection.description }}
+          {% else %}
+            Explore our curated range of specialist high-performance coatings within the {{ collection.title }} range.
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-[1440px] mx-auto px-4 lg:px-8 py-20 lg:py-32">
+    <div class="flex flex-col lg:flex-row gap-12 lg:gap-20">
+      
+      <!-- Product Grid Area -->
+      <div class="flex-1 min-w-0">
+        <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-8">
+          {% for product in collection.products %}
+            <article class="group bg-white rounded-[2.5rem] overflow-hidden border border-gray-100 hover:border-[#D12B0E]/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.04)] transition-all duration-500 flex flex-col">
+              <a href="{{ product.url | within: collection }}" class="relative aspect-square overflow-hidden bg-gray-50 block">
+                {% if product.featured_image %}
+                  <img src="{{ product.featured_image | product_img_url: 'large' }}" alt="{{ product.title }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                {% else %}
+                  {{ 'product-1' | placeholder_svg_tag: 'w-full h-full bg-slate-100' }}
+                {% endif %}
+                
+                {% if product.compare_at_price > product.price %}
+                  <div class="absolute top-6 left-6 bg-[#D12B0E] text-white text-[10px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full">
+                    Sale
+                  </div>
+                {% endif %}
+              </a>
+
+              <div class="p-8 flex flex-col flex-1">
+                <div class="mb-4">
+                  <span class="text-[#D12B0E] text-[10px] font-bold uppercase tracking-widest block mb-2">
+                    {% if product.type != blank %}{{ product.type }}{% else %}Coating{% endif %}
+                  </span>
+                  <h3 class="text-xl font-bold text-[#090939] leading-snug group-hover:text-[#D12B0E] transition-colors">
+                    <a href="{{ product.url | within: collection }}">{{ product.title }}</a>
+                  </h3>
+                </div>
+
+                <p class="text-slate-500 text-sm leading-relaxed mb-8 line-clamp-2">
+                  {{ product.description | strip_html }}
+                </p>
+
+                <div class="mt-auto pt-6 border-t border-gray-50 flex items-center justify-between">
+                  <div class="flex flex-col">
+                    {% if product.compare_at_price > product.price %}
+                      <span class="text-slate-400 text-xs line-through mb-1">{{ product.compare_at_price | money }}</span>
+                    {% endif %}
+                    <span class="text-[#090939] font-bold text-lg">{{ product.price | money }}</span>
+                  </div>
+                  <a href="{{ product.url | within: collection }}" class="w-12 h-12 rounded-full bg-[#090939] flex items-center justify-center text-white group-hover:bg-[#D12B0E] transition-all group-hover:translate-x-1 shadow-lg">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7-7 7M5 12h16"/></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          {% else %}
+            <div class="col-span-full py-32 text-center bg-gray-50 rounded-[3rem] border-2 border-dashed border-gray-200">
+              <h3 class="text-2xl font-bold text-[#090939] mb-4">No products found.</h3>
+              <p class="text-slate-500 mb-8">Try another collection or browse our full industrial catalog.</p>
+              <a href="/collections/all" class="inline-block bg-[#090939] text-white px-10 py-4 rounded-full text-sm font-bold uppercase tracking-widest hover:bg-[#D12B0E] transition-all">
+                Browse All Products
+              </a>
+            </div>
+          {% endfor %}
+        </div>
+
+        {% if paginate.pages > 1 %}
+          <div class="mt-20">
+            {% include 'pagination-page' %}
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Sidebar Area -->
+      <aside class="w-full lg:w-80 flex-shrink-0">
+        <div class="sticky top-32 space-y-10">
+          <div class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-gray-100">
+            <span class="text-[#D12B0E] text-[10px] font-bold uppercase tracking-widest block mb-6">Catalog</span>
+            <h3 class="text-xl font-bold text-[#090939] mb-8">Related Ranges</h3>
+            <ul class="space-y-4">
+              <li>
+                <a href="/collections/all" class="flex items-center justify-between text-sm font-bold text-slate-500 hover:text-[#D12B0E] transition-colors group">
+                  All Products
+                  <svg class="w-4 h-4 opacity-0 group-hover:opacity-100 transition-all -translate-x-2 group-hover:translate-x-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M9 5l7 7-7 7"/></svg>
+                </a>
+              </li>
+              {% assign collection_count = 0 %}
+              {% for shop_collection in collections %}
+                {% if shop_collection.handle != 'frontpage' and shop_collection.handle != collection.handle and collection_count < 8 %}
+                  <li>
+                    <a href="{{ shop_collection.url }}" class="flex items-center justify-between text-sm font-bold text-slate-500 hover:text-[#D12B0E] transition-colors group">
+                      {{ shop_collection.title }}
+                      <svg class="w-4 h-4 opacity-0 group-hover:opacity-100 transition-all -translate-x-2 group-hover:translate-x-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M9 5l7 7-7 7"/></svg>
+                    </a>
+                  </li>
+                  {% assign collection_count = collection_count | plus: 1 %}
+                {% endif %}
+              {% endfor %}
+            </ul>
+          </div>
+
+          <div class="bg-[#090939] rounded-[2.5rem] p-10 text-white shadow-2xl relative overflow-hidden group">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform duration-1000"></div>
+            <h4 class="text-xl font-bold mb-4 relative z-10">Custom Specification?</h4>
+            <p class="text-white/60 text-sm leading-relaxed mb-8 relative z-10">We provide technical support for large-scale industrial projects and distributor enquiries.</p>
+            <a href="/pages/contacts" class="relative z-10 inline-block bg-[#D12B0E] text-white px-8 py-3 rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-white hover:text-[#090939] transition-all">
+              Talk to Specialist
+            </a>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+{% endpaginate %}

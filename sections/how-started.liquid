@@ -1,0 +1,98 @@
+{% comment %}
+  Modernized How to Get Started Section
+{% endcomment %}
+
+<section class="py-24 lg:py-32 bg-[#FAFAF8]">
+  <div class="max-w-[1440px] mx-auto px-4 lg:px-8">
+    
+    <div class="text-center max-w-3xl mx-auto mb-20 lg:mb-24">
+      <span class="inline-block text-[#D12B0E] text-[10px] font-bold uppercase tracking-[0.2em] mb-4">Onboarding Process</span>
+      <h2 class="text-4xl lg:text-6xl font-bold text-[#090939] leading-tight mb-8">
+        {{ section.settings.section_title }}
+      </h2>
+    </div>
+
+    <div class="relative">
+      <!-- Connection lines (desktop) -->
+      <div class="hidden lg:block absolute top-1/2 left-0 w-full h-px bg-gray-200 -translate-y-1/2 -z-0"></div>
+
+      <div class="grid lg:grid-cols-3 gap-12 lg:gap-20 relative z-10">
+        {% for block in section.blocks %}
+          <div class="flex flex-col items-center text-center group">
+            <div class="w-32 h-32 rounded-full bg-white shadow-xl border border-gray-100 flex items-center justify-center mb-10 group-hover:border-[#D12B0E] transition-all duration-500 relative">
+              <span class="absolute -top-2 -right-2 w-10 h-10 rounded-full bg-[#090939] text-white text-xs font-bold flex items-center justify-center border-4 border-[#FAFAF8]">
+                0{{ forloop.index }}
+              </span>
+              {% if block.settings.add_step_image %}
+                <img src="{{ block.settings.add_step_image | img_url: '150x' }}" alt="{{ block.settings.step_title }}" class="w-16 h-16 object-contain group-hover:scale-110 transition-transform duration-500">
+              {% else %}
+                <svg class="w-12 h-12 text-[#D12B0E]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              {% endif %}
+            </div>
+            <h3 class="text-2xl font-bold text-[#090939] mb-4 group-hover:text-[#D12B0E] transition-colors">{{ block.settings.step_title }}</h3>
+            <div class="text-slate-500 leading-relaxed max-w-xs">
+              {{ block.settings.step_body }}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% if section.settings.button_title != blank %}
+      <div class="mt-24 text-center">
+        <a href="{{ section.settings.button_url }}" class="inline-block bg-[#D12B0E] text-white px-12 py-5 rounded-full font-black text-sm uppercase tracking-widest hover:bg-[#090939] transition-all shadow-2xl hover:-translate-y-1">
+          {{ section.settings.button_title }}
+        </a>
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "How Started",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "How to Get Started?"
+    },
+    {
+      "type": "text",
+      "id": "button_title",
+      "label": "Button Label",
+      "default": "Apply Now to Become a Thermilate Partner"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "add_step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "add_step_image",
+          "label": "Step Icon"
+        },
+        {
+          "type": "text",
+          "id": "step_title",
+          "label": "Step Title"
+        },
+        {
+          "type": "textarea",
+          "id": "step_body",
+          "label": "Step Description"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

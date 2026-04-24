@@ -1,0 +1,137 @@
+{% assign number_of_comments = article.comments_count %}
+{% if comment and comment.created_at %}
+  {% assign number_of_comments = article.comments_count | plus: 1 %}
+{% endif %}
+
+<section class="therm-section therm-page-hero therm-panel">
+  <div class="therm-page-hero-grid">
+    <div class="therm-page-hero-copy">
+      <span class="therm-label">{{ blog.title }}</span>
+      <h1 class="therm-heading-lg">{{ article.title }}</h1>
+      <p class="therm-subtitle">{{ article.excerpt_or_content | strip_html | truncatewords: 34 }}</p>
+    </div>
+    <ul class="therm-kicker-list">
+      <li>{{ article.published_at | date: '%b %d, %Y' }}</li>
+      <li>{{ article.author }}</li>
+      {% if blog.comments_enabled? %}
+        <li>{{ number_of_comments }} {{ number_of_comments | pluralize: 'comment', 'comments' }}</li>
+      {% endif %}
+    </ul>
+  </div>
+</section>
+
+<section class="therm-section therm-page-layout">
+  <article class="therm-card therm-card-body rte">
+    {{ article.content }}
+
+    {% if settings.display_product_detail_share %}
+      <div style="margin-top: 16px;">{% include 'share' with article %}</div>
+    {% endif %}
+
+    <div class="therm-actions" style="margin-top: 16px;">
+      {% if blog.previous_article %}
+        <a class="therm-button is-secondary" href="{{ blog.previous_article.url }}">Older Post</a>
+      {% endif %}
+      {% if blog.next_article %}
+        <a class="therm-button is-secondary" href="{{ blog.next_article.url }}">Newer Post</a>
+      {% endif %}
+    </div>
+  </article>
+
+  <aside class="therm-card therm-sidebar">
+    <span class="therm-label">More Reading</span>
+    <h3 class="therm-heading-md">{{ blog.title }}</h3>
+    <ul>
+      <li><a href="{{ blog.url }}">Back to Blog</a></li>
+      {% for tag in article.tags limit: 6 %}
+        <li><a href="{{ blog.url }}/tagged/{{ tag | handle }}">{{ tag }}</a></li>
+      {% endfor %}
+    </ul>
+  </aside>
+</section>
+
+{% if blog.comments_enabled? %}
+  {% paginate article.comments by 5 %}
+    <section class="therm-section therm-split">
+      <div class="therm-card therm-card-body">
+        <span class="therm-label">Comments</span>
+        <h2 class="therm-heading-md">Discussion</h2>
+
+        <div id="comments">
+          {% if comment and comment.created_at %}
+            <p class="note form-success">
+              {% if blog.moderated? %}
+                Your comment was posted successfully. We will publish it shortly after moderation.
+              {% else %}
+                Your comment was posted successfully. Thank you.
+              {% endif %}
+            </p>
+          {% endif %}
+
+          {% if number_of_comments > 0 %}
+            <ul class="therm-form-stack" style="list-style: none; padding: 0;">
+              {% if comment and comment.created_at %}
+                <li id="{{ comment.id }}" class="therm-card" style="padding: 20px;">
+                  {% include 'comment' %}
+                </li>
+              {% endif %}
+
+              {% for comment in article.comments %}
+                <li id="{{ comment.id }}" class="therm-card" style="padding: 20px;">
+                  {% include 'comment' %}
+                </li>
+              {% endfor %}
+            </ul>
+
+            {% if paginate.pages > 1 %}
+              {% include 'pagination-page' %}
+            {% endif %}
+          {% else %}
+            <p>No comments yet.</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="therm-card therm-card-body">
+        {% form article %}
+          <span class="therm-label">Leave A Comment</span>
+          <h2 id="add-comment-title" class="therm-heading-md">Join the conversation</h2>
+          {% include 'form-errors-custom' %}
+
+          <div class="therm-form-stack">
+            <div>
+              <label for="comment-author">Your Name</label>
+              <input {% if form.errors contains "author" %}class="error"{% endif %} type="text" name="comment[author]" placeholder="John Doe" id="comment-author" value="{{ form.author }}">
+            </div>
+
+            <div>
+              <label for="comment-email">Email</label>
+              <input {% if form.errors contains "email" %}class="error"{% endif %} type="email" name="comment[email]" placeholder="your-email@example.com" id="comment-email" value="{{ form.email }}">
+            </div>
+
+            <div>
+              <label for="comment-body">Message</label>
+              <textarea {% if form.errors contains "body" %}class="error"{% endif %} name="comment[body]" id="comment-body">{{ form.body }}</textarea>
+            </div>
+
+            <div class="therm-button-row">
+              <input type="submit" class="therm-button" value="Post Comment">
+            </div>
+          </div>
+
+          {% if form.errors %}
+            <script>
+              window.location.hash = '#add-comment-title';
+            </script>
+          {% endif %}
+
+          {% if form.posted_successfully? %}
+            <script>
+              window.location.hash = '#comments';
+            </script>
+          {% endif %}
+        {% endform %}
+      </div>
+    </section>
+  {% endpaginate %}
+{% endif %}

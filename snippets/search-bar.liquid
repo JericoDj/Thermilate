@@ -1,0 +1,27 @@
+{% comment %}
+
+  A snippet to include a search bar anywhere in your theme.
+  Note we are using 'input-group' for the layout. Look under Forms > Input Groups for some demos.
+
+  More information:
+   - http://docs.shopify.com/themes/liquid-variables/search
+
+  Return only products or pages in results:
+    - http://docs.shopify.com/manual/configuration/store-customization/return-only-product-in-storefront-search-results
+    - Or manually add type=product or type=page to the search URL as a parameter
+
+{% endcomment %}
+
+<form action="/search" method="get" class="therm-search-form" role="search">
+  {% comment %}<input type="hidden" name="type" value="product">{% endcomment %}
+  <label class="hidden-label" for="SiteSearch">Search</label>
+  <input
+    id="SiteSearch"
+    type="search"
+    name="q"
+    value="{{ search.terms | escape }}"
+    placeholder="{% if settings.search_placeholder != blank %}{{ settings.search_placeholder }}{% else %}Search products, technologies, or pages{% endif %}"
+    aria-label="Search site"
+    autocomplete="off">
+  <button class="therm-button" type="submit">Search</button>
+</form>

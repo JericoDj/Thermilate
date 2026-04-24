@@ -1,0 +1,44 @@
+{% comment %}
+  Modernized Case Study Page Template
+{% endcomment %}
+
+<section class="bg-[#FAFAF8] py-20 lg:py-32">
+  <div class="max-w-[1440px] mx-auto px-4 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="animate-fade-in-up">
+        <span class="inline-block bg-[#D12B0E]/10 text-[#D12B0E] text-[10px] font-bold uppercase tracking-[0.2em] px-4 py-1.5 rounded-full mb-6">
+          Project Proof
+        </span>
+        <h1 class="text-4xl lg:text-7xl font-bold text-[#090939] leading-[1.1] mb-8">
+          {{ page.title }}
+        </h1>
+        <p class="text-slate-600 text-lg lg:text-xl leading-relaxed max-w-xl">
+          A closer look at specialist Thermilate applications, technical approvals, and real-world deployment scenarios across global projects.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-4 lg:justify-end animate-fade-in-up" style="animation-delay: 0.1s">
+        <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 min-w-[160px]">
+          <strong class="block text-2xl font-bold text-[#D12B0E]">Approved</strong>
+          <span class="text-xs text-slate-500 uppercase tracking-widest font-bold">Civil Defense</span>
+        </div>
+        <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 min-w-[160px]">
+          <strong class="block text-2xl font-bold text-[#D12B0E]">Tested</strong>
+          <span class="text-xs text-slate-500 uppercase tracking-widest font-bold">Fire Safety</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if page.content != blank %}
+  <section class="py-20 bg-white">
+    <div class="max-w-4xl mx-auto px-4 lg:px-8">
+      <div class="prose prose-slate prose-lg max-w-none text-slate-600 leading-relaxed">
+        {{ page.content }}
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+{% section 'case-study' %}
+

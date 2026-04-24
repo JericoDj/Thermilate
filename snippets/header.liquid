@@ -1,0 +1,171 @@
+<header class="w-full z-50 bg-white sticky top-0 shadow-sm font-body" role="banner" id="site-header">
+  
+  <!-- Row 1: Red Announcement Bar -->
+  <div class="w-full bg-[#D12B0E] text-white py-2.5">
+    <div class="max-w-[1440px] mx-auto px-4">
+      <p class="text-center text-[11px] lg:text-xs font-bold tracking-widest uppercase">
+        {% if settings.free_shipping_text != blank %}
+          {{ settings.free_shipping_text }}
+        {% else %}
+          FREE SHIPPING ON ORDERS OVER $500 | 50% OFF SUMMER SALE
+        {% endif %}
+      </p>
+    </div>
+  </div>
+
+  <!-- Row 2: Icons & Logo -->
+  <div class="w-full border-b border-gray-100">
+    <div class="max-w-[1440px] mx-auto px-4 lg:px-8">
+      <div class="flex items-center justify-between h-20 lg:h-24">
+        <!-- Left: Search Icon -->
+        <div class="w-1/4 flex items-center justify-start">
+          <button id="search-trigger" class="p-2 text-gray-700 hover:text-[#D12B0E] transition-colors" aria-label="Search">
+            <svg class="w-6 h-6 lg:w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+          </button>
+        </div>
+
+        <!-- Center: Logo -->
+        <div class="w-2/4 flex justify-center">
+          <a href="/" class="block transition-opacity hover:opacity-80">
+            {% if settings.brand_type == 'image' %}
+              <img src="{{ 'logo.png' | asset_url }}" alt="{{ shop.name }}" class="h-10 lg:h-16 w-auto object-contain">
+            {% else %}
+              <span class="text-2xl lg:text-3xl font-bold tracking-tight text-gray-900 uppercase">{{ shop.name }}</span>
+            {% endif %}
+          </a>
+        </div>
+
+        <!-- Right: Cart Button -->
+        <div class="w-1/4 flex items-center justify-end gap-3 lg:gap-6">
+          <!-- Cart Button (Black Rounded) -->
+          <a href="/cart" class="flex items-center gap-2 lg:gap-3 bg-[#1A1A1A] text-white px-4 lg:px-7 py-3 lg:py-3.5 rounded-full hover:bg-black transition-all shadow-md group">
+            <svg class="w-5 h-5 lg:w-6 lg:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg>
+            <span class="hidden lg:inline text-sm font-black uppercase tracking-widest">Cart</span>
+            <span class="bg-white text-black text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center">{{ cart.item_count }}</span>
+          </a>
+
+          <!-- Mobile Nav Toggle -->
+          <button id="mobile-nav-toggle" class="lg:hidden p-2 text-gray-800">
+             <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 3: Navigation -->
+  <nav class="hidden lg:block w-full border-b border-gray-100 bg-[#FAFAF8] py-2">
+    <div class="max-w-[1440px] mx-auto px-4">
+      <div class="flex justify-center">
+        {% include 'site-nav' %}
+      </div>
+    </div>
+  </nav>
+
+</header>
+
+<!-- Mobile Drawer -->
+<div id="mobile-drawer" class="fixed inset-0 z-[100] invisible pointer-events-none transition-all duration-500">
+  <!-- Overlay -->
+  <div id="mobile-drawer-overlay" class="absolute inset-0 bg-[#090939]/40 backdrop-blur-sm opacity-0 transition-opacity duration-500"></div>
+  
+  <!-- Content -->
+  <div id="mobile-drawer-content" class="absolute top-0 right-0 w-[300px] h-screen bg-white shadow-2xl translate-x-full transition-transform duration-500 flex flex-col overflow-hidden">
+    <!-- Header -->
+    <div class="flex items-center justify-between p-6 border-b border-gray-100 flex-shrink-0">
+      <img src="{{ 'logo.png' | asset_url }}" alt="{{ shop.name }}" class="h-8 w-auto">
+      <button id="mobile-drawer-close" class="p-2 text-gray-500 hover:text-black">
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    
+    <!-- Nav Links -->
+    <nav class="flex-1 overflow-y-auto py-8 px-6 touch-pan-y">
+      <ul class="space-y-6">
+        {% for link in linklists.main-menu.links %}
+          <li>
+            <a href="{{ link.url }}" class="block text-lg font-black text-[#090939] uppercase tracking-widest hover:text-[#D12B0E] transition-colors">
+              {{ link.title }}
+            </a>
+            {% if link.links != empty %}
+              <ul class="mt-4 ml-4 space-y-4 border-l border-gray-100 pl-4">
+                {% for childlink in link.links %}
+                  <li>
+                    <a href="{{ childlink.url }}" class="text-sm font-bold text-slate-500 hover:text-[#D12B0E]">
+                      {{ childlink.title }}
+                    </a>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+    
+    <!-- Footer/CTA in Drawer -->
+    <div class="p-6 border-t border-gray-100 space-y-4">
+      <a href="/cart" class="flex items-center justify-center gap-3 bg-[#1A1A1A] text-white py-4 rounded-full font-bold text-sm uppercase tracking-widest">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg>
+        View Cart
+      </a>
+    </div>
+  </div>
+</div>
+
+<div id="search-overlay" class="fixed inset-0 bg-white z-[60] hidden animate-fade-in">
+  <div class="max-w-3xl mx-auto px-4 pt-20">
+    <button id="search-close" class="absolute top-10 right-10 text-gray-500 hover:text-black">
+      <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    {% include 'search-bar' %}
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const trigger = document.getElementById('search-trigger');
+  const overlay = document.getElementById('search-overlay');
+  const close = document.getElementById('search-close');
+  
+  if (trigger && overlay && close) {
+    trigger.addEventListener('click', () => overlay.classList.remove('hidden'));
+    close.addEventListener('click', () => overlay.classList.add('hidden'));
+  }
+
+  // Mobile Drawer Logic
+  const drawerToggle = document.getElementById('mobile-nav-toggle');
+  const drawer = document.getElementById('mobile-drawer');
+  const drawerOverlay = document.getElementById('mobile-drawer-overlay');
+  const drawerContent = document.getElementById('mobile-drawer-content');
+  const drawerClose = document.getElementById('mobile-drawer-close');
+
+  const openDrawer = () => {
+    drawer.classList.remove('invisible', 'pointer-events-none');
+    drawer.classList.add('pointer-events-auto');
+    drawerOverlay.classList.remove('opacity-0');
+    drawerOverlay.classList.add('opacity-100');
+    drawerContent.classList.remove('translate-x-full');
+    drawerContent.classList.add('translate-x-0');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeDrawer = () => {
+    drawerOverlay.classList.remove('opacity-100');
+    drawerOverlay.classList.add('opacity-0');
+    drawerContent.classList.remove('translate-x-0');
+    drawerContent.classList.add('translate-x-full');
+    
+    setTimeout(() => {
+      drawer.classList.add('invisible', 'pointer-events-none');
+      drawer.classList.remove('pointer-events-auto');
+      document.body.style.overflow = '';
+    }, 500);
+  };
+
+  if (drawerToggle) drawerToggle.addEventListener('click', openDrawer);
+  if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
+  if (drawerOverlay) drawerOverlay.addEventListener('click', closeDrawer);
+});
+</script>
+

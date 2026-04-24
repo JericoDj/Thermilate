@@ -1,0 +1,114 @@
+<section class="therm-section therm-page-hero therm-panel">
+  <div class="therm-page-hero-grid">
+    <div class="therm-page-hero-copy">
+      <span class="therm-label">Cart</span>
+      <h1 class="therm-heading-lg">Your Project Basket</h1>
+      <p class="therm-subtitle">Review quantities, update your basket, and continue to secure checkout when you're ready.</p>
+    </div>
+    <ul class="therm-kicker-list">
+      <li>{{ cart.item_count }} Items</li>
+      <li>{{ shop.currency }}</li>
+      <li>Secure Checkout</li>
+    </ul>
+  </div>
+</section>
+
+{% if cart.item_count > 0 %}
+  <form action="/cart" method="post" novalidate>
+    <section class="therm-section therm-cart-list">
+      {% for item in cart.items %}
+        <article class="therm-card therm-cart-item">
+          <a href="{{ item.url | within: collections.all }}">
+            {% if item.image %}
+              <img src="{{ item | img_url: 'large' }}" alt="{{ item.title | escape }}">
+            {% else %}
+              <img src="{{ 'banner-home-bottom-1.jpg' | asset_url }}" alt="{{ item.title | escape }}">
+            {% endif %}
+          </a>
+
+          <div class="therm-cart-meta">
+            <div>
+              <span class="therm-label">{% if item.vendor != blank %}{{ item.vendor }}{% else %}Product{% endif %}</span>
+              <h2 class="therm-heading-md"><a href="{{ item.url }}">{{ item.product.title }}</a></h2>
+            </div>
+
+            {% unless item.variant.title contains 'Default' %}
+              <p class="therm-subtitle">{{ item.variant.title }}</p>
+            {% endunless %}
+
+            {% if item.properties.size > 0 %}
+              <div class="therm-mini-meta">
+                {% for p in item.properties %}
+                  {% unless p.last == blank %}
+                    <span>{{ p.first }}: {{ p.last }}</span>
+                  {% endunless %}
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            <div class="therm-mini-meta">
+              <span>Unit Price: {{ item.price | money }}</span>
+              <span>Line Total: {{ item.line_price | money }}</span>
+            </div>
+
+            <div class="therm-inline-form">
+              <div>
+                <label for="updates_{{ item.id }}">Quantity</label>
+                <input type="number" name="updates[]" id="updates_{{ item.id }}" value="{{ item.quantity }}" min="0" data-id="{{ item.id }}">
+              </div>
+              <div class="therm-actions">
+                <label>&nbsp;</label>
+                <input type="submit" name="update" class="therm-button is-secondary" value="Update Cart">
+                <a class="therm-button is-secondary" href="/cart/change?line={{ forloop.index }}&amp;quantity=0" data-id="{{ item.id }}">Remove</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </section>
+
+    <section class="therm-section therm-cart-footer">
+      <div class="therm-card therm-card-body">
+        {% if settings.cart_notes %}
+          <label for="cartSpecialInstructions">Additional Notes</label>
+          <textarea name="note" id="cartSpecialInstructions" placeholder="Share delivery instructions, project notes, or purchase details">{{ cart.note }}</textarea>
+        {% else %}
+          <div class="rte">
+            <p>Need specification support, trade pricing, or distributor guidance? Contact Thermilate before checkout for project-led assistance.</p>
+          </div>
+        {% endif %}
+      </div>
+
+      <aside class="therm-card therm-order-summary">
+        <div class="therm-summary-row">
+          <span>Subtotal</span>
+          <strong>{{ cart.total_price | money }}</strong>
+        </div>
+        <div class="therm-summary-row">
+          <span>Currency</span>
+          <span>{{ shop.currency }}</span>
+        </div>
+        <div class="therm-summary-row total">
+          <span>Total Before Shipping</span>
+          <span>{{ cart.total_price | money }}</span>
+        </div>
+        <p class="therm-price-note" style="margin-top: 14px;">Taxes and shipping are calculated during checkout.</p>
+        <div class="therm-form-stack" style="margin-top: 18px;">
+          <button class="therm-button" type="submit" name="checkout">Proceed To Checkout</button>
+          <a class="therm-button is-secondary" href="/collections/all">Continue Shopping</a>
+          {% if additional_checkout_buttons %}
+            <div>{{ content_for_additional_checkout_buttons }}</div>
+          {% endif %}
+        </div>
+      </aside>
+    </section>
+  </form>
+{% else %}
+  <section class="therm-section therm-card therm-empty-state">
+    <h2 class="therm-heading-md">Your cart is currently empty.</h2>
+    <p>Browse the product catalog to start building your project basket.</p>
+    <div class="therm-actions" style="justify-content:center; margin-top: 18px;">
+      <a class="therm-button" href="/collections/all">Browse Products</a>
+    </div>
+  </section>
+{% endif %}

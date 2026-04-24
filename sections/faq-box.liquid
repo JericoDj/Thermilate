@@ -1,0 +1,103 @@
+{% comment %}
+  Modernized FAQ Section with Alpine.js-style interactions (Vanilla JS fallback)
+{% endcomment %}
+
+<section class="py-24 lg:py-32 bg-white">
+  <div class="max-w-[1440px] mx-auto px-4 lg:px-8">
+    
+    <div class="flex flex-col lg:flex-row gap-16 lg:gap-24">
+      
+      <div class="lg:w-1/3">
+        <span class="inline-block text-[#D12B0E] text-[10px] font-bold uppercase tracking-[0.2em] mb-4">Support Center</span>
+        <h2 class="text-4xl lg:text-5xl font-bold text-[#090939] leading-tight mb-8">
+          {{ section.settings.section_title }}
+        </h2>
+        <p class="text-slate-500 leading-relaxed">
+          Common questions about our licensing programs, territory exclusivity, and technical support for partners.
+        </p>
+      </div>
+
+      <div class="lg:w-2/3 space-y-4">
+        {% for block in section.blocks %}
+          <div class="faq-item border-b border-gray-100 last:border-0 overflow-hidden" data-faq-index="{{ forloop.index }}">
+            <button class="faq-trigger w-full flex items-center justify-between py-8 text-left group">
+              <span class="text-lg lg:text-xl font-bold text-[#090939] group-hover:text-[#D12B0E] transition-colors">{{ block.settings.question }}</span>
+              <div class="w-10 h-10 rounded-full border border-gray-100 flex items-center justify-center flex-shrink-0 group-hover:border-[#D12B0E] transition-all">
+                <svg class="w-4 h-4 text-slate-400 group-hover:text-[#D12B0E] transition-all faq-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+              </div>
+            </button>
+            <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+              <div class="pb-10 text-slate-500 leading-relaxed prose prose-sm prose-slate">
+                {{ block.settings.answer }}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const triggers = document.querySelectorAll('.faq-trigger');
+  
+  triggers.forEach(trigger => {
+    trigger.addEventListener('click', function() {
+      const parent = this.parentElement;
+      const content = parent.querySelector('.faq-content');
+      const icon = this.querySelector('.faq-icon');
+      const isOpen = parent.classList.contains('active');
+      
+      // Close all others
+      document.querySelectorAll('.faq-item').forEach(item => {
+        item.classList.remove('active');
+        item.querySelector('.faq-content').style.maxHeight = null;
+        item.querySelector('.faq-icon').style.transform = 'rotate(0deg)';
+      });
+      
+      if (!isOpen) {
+        parent.classList.add('active');
+        content.style.maxHeight = content.scrollHeight + "px";
+        icon.style.transform = 'rotate(45deg)';
+      }
+    });
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "FAQ Box",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "Frequently Asked Questions"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "add_faq",
+      "name": "FAQ",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,52 @@
+{% paginate collection.products by 10 %}
+  <section class="therm-section therm-page-hero therm-panel">
+    <div class="therm-page-hero-grid">
+      <div class="therm-page-hero-copy">
+        <span class="therm-label">Collection View</span>
+        <h1 class="therm-heading-lg">{{ collection.title }}</h1>
+        <p class="therm-subtitle">{% if collection.description != blank %}{{ collection.description | strip_html | truncatewords: 40 }}{% else %}A list view of the {{ collection.title }} collection.{% endif %}</p>
+      </div>
+      <div class="therm-actions">
+        <a class="therm-button is-secondary" href="{{ collection.url }}">Grid View</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="therm-section therm-cart-list">
+    {% for product in collection.products %}
+      <article class="therm-card therm-cart-item">
+        <a href="{{ product.url | within: collection }}">
+          {% if product.featured_image %}
+            <img src="{{ product.featured_image | product_img_url: 'large' }}" alt="{{ product.title }}">
+          {% else %}
+            <img src="{{ 'banner-home-bottom-2.jpg' | asset_url }}" alt="{{ product.title }}">
+          {% endif %}
+        </a>
+        <div class="therm-cart-meta">
+          <div>
+            <span class="therm-label">{% if product.type != blank %}{{ product.type }}{% else %}Product{% endif %}</span>
+            <h2 class="therm-heading-md"><a href="{{ product.url | within: collection }}">{{ product.title }}</a></h2>
+          </div>
+          <p>{{ product.description | strip_html | truncatewords: 28 }}</p>
+          <div class="therm-price-row">
+            {% if product.compare_at_price > product.price %}
+              <span class="therm-price-compare">{{ product.compare_at_price | money }}</span>
+            {% endif %}
+            <span class="therm-price">{{ product.price | money }}</span>
+          </div>
+          <div class="therm-actions">
+            <a class="therm-button" href="{{ product.url | within: collection }}">View Product</a>
+          </div>
+        </div>
+      </article>
+    {% else %}
+      <div class="therm-card therm-empty-state">
+        <h2 class="therm-heading-md">There are no products in this collection.</h2>
+      </div>
+    {% endfor %}
+  </section>
+
+  {% if paginate.pages > 1 %}
+    {% include 'pagination-page' %}
+  {% endif %}
+{% endpaginate %}

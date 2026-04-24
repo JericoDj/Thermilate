@@ -1,0 +1,73 @@
+{% comment %}
+  Modernized Why Partner Section
+{% endcomment %}
+
+<section class="py-24 lg:py-32 bg-white">
+  <div class="max-w-[1440px] mx-auto px-4 lg:px-8">
+    
+    <div class="max-w-3xl mb-20 lg:mb-24">
+      <span class="inline-block text-[#D12B0E] text-[10px] font-bold uppercase tracking-[0.2em] mb-4">Partner Benefits</span>
+      <h2 class="text-3xl lg:text-5xl font-bold text-[#090939] leading-tight">
+        {{ section.settings.section_title }}
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
+      {% for block in section.blocks %}
+        <div class="group p-8 lg:p-10 rounded-[2.5rem] border border-gray-100 hover:border-[#D12B0E]/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.04)] transition-all duration-500">
+          <div class="w-14 h-14 rounded-2xl bg-[#D12B0E]/5 flex items-center justify-center mb-8 group-hover:bg-[#D12B0E] transition-colors duration-500">
+            {% if block.settings.add_icon %}
+              <img src="{{ block.settings.add_icon | img_url: '100x' }}" alt="{{ block.settings.benefit_title }}" class="w-6 h-6 object-contain group-hover:invert transition-all">
+            {% else %}
+              <svg class="w-6 h-6 text-[#D12B0E] group-hover:text-white transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+            {% endif %}
+          </div>
+          <h3 class="text-xl font-bold text-[#090939] mb-4">{{ block.settings.benefit_title }}</h3>
+          <div class="text-slate-500 text-sm leading-relaxed">
+            {{ block.settings.benefit_body }}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Why Partner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "Why Partner with Thermilate Technologies?"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "add_benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "add_icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "benefit_title",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "benefit_body",
+          "label": "Body"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

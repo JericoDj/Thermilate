@@ -1,0 +1,152 @@
+<div class="therm-grid cols-1">
+  <section class="therm-card therm-card-body therm-split">
+    <div class="therm-media" style="min-height: 420px; border-radius: 24px; overflow: hidden;">
+      {% if section.settings.image_1 %}
+        <img src="{{ section.settings.image_1 | img_url: 'master' }}" alt="{{ section.settings.heading_1 }}">
+      {% else %}
+        <img src="{{ 'top-banner-home-1.jpg' | asset_url }}" alt="{{ section.settings.heading_1 }}">
+      {% endif %}
+    </div>
+    <div class="therm-card-body" style="padding: 0;">
+      <span class="therm-label">About Thermilate</span>
+      <h2 class="therm-heading-lg">{{ section.settings.heading_1 }}</h2>
+      <p class="therm-subtitle">{{ section.settings.text_1 }}</p>
+      {% if section.settings.text_12 != blank %}
+        <div class="rte"><p>{{ section.settings.text_12 }}</p></div>
+      {% endif %}
+      <div class="therm-detail-grid">
+        <div class="therm-detail-item">
+          <strong>Focus</strong>
+          <span>Innovative paints, coatings, and specialist decorative systems.</span>
+        </div>
+        <div class="therm-detail-item">
+          <strong>Approach</strong>
+          <span>Research-backed manufacturing with practical trade relevance.</span>
+        </div>
+        <div class="therm-detail-item">
+          <strong>Outcome</strong>
+          <span>Products built for efficiency, longevity, and project usability.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="therm-panel therm-promo">
+    <div class="therm-promo-content">
+      <div>
+        <span class="therm-label">Success</span>
+        <h2 class="therm-heading-md">{{ section.settings.heading_2 }}</h2>
+        <p class="therm-subtitle">{{ section.settings.text_2 }}</p>
+      </div>
+      {% if section.settings.image_2 %}
+        <div class="therm-card" style="padding: 20px; max-width: 260px;">
+          <img src="{{ section.settings.image_2 | img_url: 'master' }}" alt="{{ section.settings.heading_2 }}">
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="therm-card therm-card-body therm-split">
+    <div class="therm-card-body" style="padding: 0;">
+      <span class="therm-label">Market Leadership</span>
+      <h2 class="therm-heading-lg">{{ section.settings.heading_3 }}</h2>
+      <div class="rte">
+        {% if section.settings.text_3 != blank %}<p>{{ section.settings.text_3 }}</p>{% endif %}
+        {% if section.settings.text_31 != blank %}<p>{{ section.settings.text_31 }}</p>{% endif %}
+        {% if section.settings.text_32 != blank %}<p>{{ section.settings.text_32 }}</p>{% endif %}
+      </div>
+      <div class="therm-actions">
+        <a class="therm-button" href="/pages/contacts">Speak With The Team</a>
+      </div>
+    </div>
+    <div class="therm-media" style="min-height: 380px; border-radius: 24px; overflow: hidden;">
+      {% if section.settings.image_3 %}
+        <img src="{{ section.settings.image_3 | img_url: 'master' }}" alt="{{ section.settings.heading_3 }}">
+      {% else %}
+        <img src="{{ 'top-banner-home-2.jpg' | asset_url }}" alt="{{ section.settings.heading_3 }}">
+      {% endif %}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "About Thermilate",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "First Section Image"
+    },
+    {
+      "type": "text",
+      "id": "heading_1",
+      "label": "First Section Heading",
+      "default": "Welcome to the Thermilate Technologies Ltd"
+    },
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "First Section Text",
+      "default": "We offer an extensive selection of innovative decorating and insulating products..."
+    },
+    {
+      "type": "textarea",
+      "id": "text_12",
+      "label": "First Section Second Text",
+      "default": "We offer an extensive selection of innovative decorating and insulating products..."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Second Section Image"
+    },
+    {
+      "type": "text",
+      "id": "heading_2",
+      "label": "Second Section Heading",
+      "default": "Success"
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Second Section Text",
+      "default": "It depends upon having a powerful assortment of quality products..."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Third Section Image"
+    },
+    {
+      "type": "text",
+      "id": "heading_3",
+      "label": "Third Section Heading",
+      "default": "Market Leadership"
+    },
+    {
+      "type": "textarea",
+      "id": "text_3",
+      "label": "Third Section Text",
+      "default": "Our market-leading design capabilities and unrivaled service..."
+    },
+    {
+      "type": "textarea",
+      "id": "text_31",
+      "label": "Third Section second Text",
+      "default": "Our market-leading design capabilities and unrivaled service..."
+    },
+    {
+      "type": "textarea",
+      "id": "text_32",
+      "label": "Third Section third Text",
+      "default": "Our market-leading design capabilities and unrivaled service..."
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Thermilate"
+    }
+  ]
+}
+{% endschema %}

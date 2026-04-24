@@ -1,0 +1,39 @@
+{% if template == "index" and settings.display_slideshow %}
+<section class="hero-section">
+  <div class="hero-slider-container">
+    <div class="flexslider">
+      <ul class="slides">
+        {% for i in (1..10) %}
+          {% capture display_slideshow %}display_slideshow_{{ i }}{% endcapture %}
+          {% capture slide_img %}slideshow_{{ i }}.jpg{% endcapture %}
+          {% capture slide_alt %}image_{{ i }}_alt{% endcapture %}
+          
+          {% if settings[display_slideshow] %}
+            <li class="hero-slide">
+              <!-- Background Image Only - with explicit object-fit cover -->
+              <div class="hero-bg w-full h-full">
+                <img src="{{ slide_img | asset_url }}" alt="{{ settings[slide_alt] }}" class="w-full h-full object-cover">
+              </div>
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    jQuery('.flexslider').flexslider({
+      directionNav: false, /* Removed arrows */
+      controlNav: false,   /* Removed dots */
+      keyboardNav: true,
+      slideshowSpeed: {{ settings.slideshow_speed }},
+      animation: "{{ settings.slideshow_transition }}",
+      start: function(slider) {
+        slider.removeClass('loading');
+      }
+    });
+});
+</script>
+{% endif %}

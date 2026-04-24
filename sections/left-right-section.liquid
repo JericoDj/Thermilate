@@ -1,0 +1,65 @@
+{% comment %}
+  Modernized Left-Right Split Section
+{% endcomment %}
+
+<section class="py-20 lg:py-32 bg-[#FAFAF8]">
+  <div class="max-w-[1440px] mx-auto px-4 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-24 items-center">
+      
+      <div class="space-y-8 animate-fade-in-up">
+        <span class="inline-block bg-[#D12B0E]/10 text-[#D12B0E] text-[10px] font-bold uppercase tracking-[0.2em] px-4 py-1.5 rounded-full">
+          Licensing Opportunities
+        </span>
+        <h2 class="text-4xl lg:text-6xl font-bold text-[#090939] leading-tight">
+          {{ section.settings.section_title }}
+        </h2>
+        <div class="prose prose-slate prose-lg text-slate-500 max-w-none leading-relaxed">
+          {{ section.settings.body_text }}
+        </div>
+      </div>
+
+      <div class="relative animate-fade-in-up" style="animation-delay: 0.1s">
+        <div class="rounded-[3rem] lg:rounded-[4rem] overflow-hidden shadow-2xl aspect-[4/5] lg:aspect-square">
+          {% if section.settings.add_image %}
+            <img src="{{ section.settings.add_image | img_url: '1200x' }}" alt="{{ section.settings.section_title }}" class="w-full h-full object-cover">
+          {% else %}
+            {{ 'image' | placeholder_svg_tag: 'w-full h-full bg-gray-100' }}
+          {% endif %}
+        </div>
+        <!-- Decorative element -->
+        <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-[#F5C842] rounded-full -z-10 blur-2xl opacity-20"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Left-Right Section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "add_image",
+      "label": "Add Image"
+    },
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "Join the Future of Innovative Coatings"
+    },
+    {
+      "type": "richtext",
+      "id": "body_text",
+      "label": "Body Text",
+      "default": "<p>Thermilate Technologies is at the forefront of cutting-edge paint and coating solutions...</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Left-Right Section"
+    }
+  ]
+}
+{% endschema %}

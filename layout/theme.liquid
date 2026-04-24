@@ -1,0 +1,122 @@
+<!doctype html>
+<html class="no-js" lang="{{ shop.locale }}">
+<head>
+
+
+  <!-- Start Alexa Certify Javascript -->
+  <script type="text/javascript">
+    _atrk_opts = { atrk_acct:"PyzEm1akKd60O7", domain:"thermilate.com",dynamic: true};
+    (function() { var as = document.createElement('script'); as.type = 'text/javascript'; as.async = true; as.src = "https://d31qbv1cthcecs.cloudfront.net/atrk.js"; var s = document.getElementsByTagName('script')[0];s.parentNode.insertBefore(as, s); })();
+  </script>
+  <noscript><img src="https://d5nxst8fruw4z.cloudfront.net/atrk.gif?account=PyzEm1akKd60O7" style="display:none" height="1" width="1" alt="" /></noscript>
+  <!-- End Alexa Certify Javascript -->  
+
+  <!-- Basic page needs ================================================== -->
+  <meta charset="utf-8">
+
+  <!-- Title and description ================================================== -->
+  <title>
+    {{ page_title }}{% if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif %}{% if current_page != 1 %} &ndash; Page {{ current_page }}{% endif %}{% unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}
+  </title>
+
+  {% if page_description %}
+  <meta name="description" content="{{ page_description | escape }}">
+  {% endif %}
+
+  <!-- Product meta ================================================== -->
+  {% include 'fb-open-graph-tags' %}
+  {% include 'twitter-card' %}
+
+  <!-- Helpers ================================================== -->
+  <link rel="canonical" href="{{ canonical_url }}">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="{{ 'favicon.png' | asset_url }}" type="image/x-icon" />
+
+  <!-- fonts -->
+  {% include 'head_fonts' %}
+
+  <!-- Styles -->
+  {% include 'head_styles' %}
+
+  <!-- Scripts -->
+  {% include 'head_scripts' %}  
+
+  <!-- Header hook for plugins ================================================== -->
+  {{ content_for_header }}
+
+  <!--[if lt IE 9]>
+{{ '//html5shiv.googlecode.com/svn/trunk/html5.js' | script_tag }}
+<![endif]-->
+
+  {% comment %}
+  If you store has customers disabled, you can remove the following JS file
+  {% endcomment %}
+  {% if template contains 'customers' %}
+  {{ 'shopify_common.js' | shopify_asset_url | script_tag }}
+  {{ 'customer_area.js'  | shopify_asset_url | script_tag }}
+  {% endif %}
+  {{'cj-event-storage.js'| asset_url| script_tag }}
+
+  <meta name="google-site-verification" content="3Xz1WPNZUsQkPA1hC3ntaTbKI3wL-V_GUvQ8lid9tHc" />
+  <!-- Global site tag (gtag.js) - Google Ads: 704634301 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-704634301"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-704634301');
+</script>
+</head>
+{% include 'zopim' %}
+{% comment %}
+Add the page template as a class for easy page or template specific styling.
+{% endcomment %}
+<body id="{{ page_title | handle }}" class="thermilate-body {% if customer %}customer-logged-in {% endif %}template-{{ template | replace: '.', ' ' | truncatewords: 1, '' | handle }}">
+  <div class="wrapper-container">
+    {% include 'header' %}
+    <div class="quick-view"></div>
+
+    <main class="main-content thermilate-main" role="main">
+      {{ content_for_layout }}
+    </main>
+
+    {% include 'footer' %}
+
+    {% if settings.enable_quick_view %}
+    {% include 'quick-view-template' %}
+    {% endif %}
+
+    {% include 'footer_scripts' %}
+    {% include 'newsletter' %}
+  </div>
+
+  {% if settings.display_recently_viewed_products %}
+  <!-- Begin Recently Viewed Products -->
+  {{ '//ajax.aspnetcdn.com/ajax/jquery.templates/beta1/jquery.tmpl.min.js' | script_tag }}
+  {{ 'jquery.products.min.js' | asset_url | script_tag }}
+  {% if template contains 'product' %}
+  <script>
+    Shopify.Products.recordRecentlyViewed();
+  </script>
+  {% endif %}
+  <!-- End Recently Viewed Products -->
+  {% endif %}
+  {% include 'eu-cookie-banner-app' %}
+  <script>
+  window.addEventListener('load',function(){
+    var set_int=setInterval(function(){
+      if(jQuery('.note.form-success:contains(" Thanks for contacting us")').is(':visible')){
+        gtag('event', 'conversion', {'send_to': 'AW-704634301/pep4CJHrna0BEL27_88C'});
+        clearInterval(set_int);
+      }
+    },1000)
+    })
+</script>
+
+
+{% render 'wholesale-now', customer: customer, template: template, product: product, cart: cart %}
+      </body>
+</html>

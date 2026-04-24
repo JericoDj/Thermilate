@@ -1,0 +1,11 @@
+<!-- Tailwind CSS (Main Bundle) -->
+{{ 'tailwind.css' | asset_url | stylesheet_tag }}
+
+<!-- Essential Plugins (Keep only if absolutely necessary for existing JS) -->
+{{ 'jquery.fancybox.css' | asset_url | stylesheet_tag }}
+
+<!-- Custom tweaks that might not be in Tailwind yet -->
+<style>
+  [v-cloak] { display: none; }
+  .no-js .animate-fade-in { opacity: 1; }
+</style>

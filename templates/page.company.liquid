@@ -1,0 +1,47 @@
+{% comment %}
+  Modernized Company Page Template
+{% endcomment %}
+
+<section class="bg-[#FAFAF8] py-20 lg:py-32">
+  <div class="max-w-[1440px] mx-auto px-4 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="animate-fade-in-up">
+        <span class="inline-block bg-[#1A73E8]/10 text-[#1A73E8] text-[10px] font-bold uppercase tracking-[0.2em] px-4 py-1.5 rounded-full mb-6">
+          Established 2001
+        </span>
+        <h1 class="text-4xl lg:text-7xl font-bold text-[#090939] leading-[1.1] mb-8">
+          {{ page.title }}
+        </h1>
+        <p class="text-slate-600 text-lg lg:text-xl leading-relaxed max-w-xl">
+          Thermilate combines product development, manufacturing focus, and practical commercial delivery to support projects that demand performance from the coating system.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-4 lg:justify-end animate-fade-in-up" style="animation-delay: 0.1s">
+        <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 min-w-[160px]">
+          <strong class="block text-2xl font-bold text-[#D12B0E]">Innovation</strong>
+          <span class="text-xs text-slate-500 uppercase tracking-widest font-bold">Research Led</span>
+        </div>
+        <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 min-w-[160px]">
+          <strong class="block text-2xl font-bold text-[#D12B0E]">Quality</strong>
+          <span class="text-xs text-slate-500 uppercase tracking-widest font-bold">ISO Standards</span>
+        </div>
+        <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 min-w-[160px]">
+          <strong class="block text-2xl font-bold text-[#D12B0E]">Global</strong>
+          <span class="text-xs text-slate-500 uppercase tracking-widest font-bold">Market Reach</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if page.content != blank %}
+  <section class="py-20 bg-white">
+    <div class="max-w-4xl mx-auto px-4 lg:px-8 text-center lg:text-left">
+      <div class="prose prose-slate prose-lg max-w-none text-slate-600 leading-relaxed">
+        {{ page.content }}
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+{% section 'company' %}

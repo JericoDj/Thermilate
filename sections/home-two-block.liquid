@@ -1,0 +1,145 @@
+{% schema %}
+{
+  "name": "home-two-block",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "display_two_banner_bottom",
+      "label": "Display Two Banner Bottom",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "two_banner_bottom_title_color",
+      "label": "Banner Title Color",
+      "default": "#fff"
+    },
+    {
+      "type": "text",
+      "id": "two_banner_bottom_title_size",
+      "label": "Banner Title Size",
+      "default": "32"
+    },
+    {
+      "type": "color",
+      "id": "two_banner_bottom_description_color",
+      "label": "Banner Description Color",
+      "default": "#fff"
+    },
+    {
+      "type": "text",
+      "id": "two_banner_bottom_description_size",
+      "label": "Banner Description Size",
+      "default": "14"
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_home_bottom_1",
+      "label": "Banner Image 1"
+    },
+    {
+      "type": "text",
+      "id": "two_banner_bottom_title_1",
+      "label": "Banner Title 1",
+      "default": "Bags & Purses"
+    },
+    {
+      "type": "text",
+      "id": "two_banner_bottom_description_1",
+      "label": "Banner Description 1",
+      "default": "Cras porta purus eu gravida facilisis. Donec blandit ligula eu neque dapibus at eleifend nunc sagittis"
+    },
+    {
+      "type": "text",
+      "id": "two_banner_bottom_button_text_1",
+      "label": "Banner Button Text 1",
+      "default": "Browse the Feature"
+    },
+    {
+      "type": "url",
+      "id": "two_banner_bottom_link_1",
+      "label": "Banner Link 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_home_bottom_2",
+      "label": "Banner Image 2"
+    },
+    {
+      "type": "text",
+      "id": "two_banner_bottom_title_2",
+      "label": "Banner Title 2",
+      "default": "Look of the Day"
+    },
+    {
+      "type": "text",
+      "id": "two_banner_bottom_description_2",
+      "label": "Banner Description 2",
+      "default": "Cras porta purus eu gravida facilisis. Donec blandit ligula eu neque dapibus at eleifend nunc sagittis"
+    },
+    {
+      "type": "text",
+      "id": "two_banner_bottom_button_text_2",
+      "label": "Banner Button Text 2",
+      "default": "Browse the Feature"
+    },
+    {
+      "type": "url",
+      "id": "two_banner_bottom_link_2",
+      "label": "Banner Link 2"
+    }
+  ],
+  "presets": [
+    {
+      "name": "home-two-block"
+    }
+  ]
+}
+{% endschema %}
+
+{% if section.settings.display_two_banner_bottom %}
+<section class="banner-home-bottom">
+  <ul class="row">
+    <li class="col-xs-6 wow fadeInUp" data-wow-delay="200ms" >
+      <a href="{{ section.settings.two_banner_bottom_link_1 }}" title=""  class="img-100">
+        {{ section.settings.banner_home_bottom_1 | img_url: 'large' | img_tag  }}
+      </a>
+      <div class="des">
+        {% if section.settings.two_banner_bottom_title_1 != blank %}
+          <h4 style="color: {{ section.settings.two_banner_bottom_title_color }}; font-size: {{ section.settings.two_banner_bottom_title_size }}px;">
+            <span>{{ section.settings.two_banner_bottom_title_1 }}</span>
+          </h4>
+        {% endif %}
+        {% if section.settings.two_banner_bottom_description_1 != blank %}
+          <p style="color: {{ section.settings.two_banner_bottom_description_color }}; font-size: {{ section.settings.two_banner_bottom_description_size }}px;">
+            {{ section.settings.two_banner_bottom_description_1 }}
+          </p>
+        {% endif %}
+        {% if section.settings.two_banner_bottom_button_text_1 != blank %}
+          <a href="{{ section.settings.two_banner_bottom_link_1 }}">{{ section.settings.two_banner_bottom_button_text_1 }}</a>
+        {% endif %}
+      </div>
+    </li>
+    <li class="col-xs-6 wow fadeInUp" data-wow-delay="400ms">
+      <a href="{{ section.settings.two_banner_bottom_link_2 }}" title="" class="img-100">
+        {{ section.settings.banner_home_bottom_2 | img_url: 'large' | img_tag }}
+      </a>
+      <div class="des">
+        {% if section.settings.two_banner_bottom_title_2 != blank %}
+          <h4 style="color: {{ section.settings.two_banner_bottom_title_color }}; font-size: {{ section.settings.two_banner_bottom_title_size }}px;">
+            <span>{{ section.settings.two_banner_bottom_title_2 }}</span>
+          </h4>
+        {% endif %}
+        {% if section.settings.two_banner_bottom_description_2 != blank %}
+          <p style="color: {{ section.settings.two_banner_bottom_description_color }}; font-size: {{ section.settings.two_banner_bottom_description_size }}px;">
+            {{ section.settings.two_banner_bottom_description_2 }}
+          </p>
+        {% endif %}
+        {% if section.settings.two_banner_bottom_button_text_2 != blank %}
+          <a href="{{ section.settings.two_banner_bottom_link_2 }}">{{ section.settings.two_banner_bottom_button_text_2 }}</a>
+        {% endif %}
+      </div>
+    </li>
+  </ul>
+</section>
+{% endif %}

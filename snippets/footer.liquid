@@ -1,0 +1,92 @@
+{% comment %}
+  Modernized Footer — Clean, High-End Industrial Aesthetic
+{% endcomment %}
+
+<footer class="bg-white border-t border-gray-100 pt-20 pb-10" role="contentinfo">
+  <div class="max-w-[1440px] mx-auto px-4 lg:px-8">
+    
+    <!-- Top Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 mb-20">
+      
+      <!-- Brand & Mission -->
+      <div class="lg:col-span-4 space-y-6">
+        <a href="/" class="block">
+          <img src="{{ 'logo_fix.png' | asset_url }}" alt="{{ shop.name }}" class="h-10 w-auto">
+        </a>
+        <p class="text-slate-500 text-sm leading-relaxed max-w-sm">
+          Thermilate develops advanced coating systems that help commercial buildings perform better, last longer, and waste less energy. Trusted globally since 2001.
+        </p>
+        <!-- Social Icons -->
+        <div class="flex items-center gap-4">
+          {% if settings.facebook_link != blank %}
+            <a href="{{ settings.facebook_link }}" class="w-9 h-9 bg-slate-50 rounded-full flex items-center justify-center text-slate-400 hover:bg-[#D12B0E] hover:text-white transition-all">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3V2z"/></svg>
+            </a>
+          {% endif %}
+          {% if settings.instagram_link != blank %}
+            <a href="{{ settings.instagram_link }}" class="w-9 h-9 bg-slate-50 rounded-full flex items-center justify-center text-slate-400 hover:bg-[#D12B0E] hover:text-white transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zM17.5 6.5h.01"/></svg>
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Quick Links 1 -->
+      <div class="lg:col-span-2 space-y-6">
+        <h3 class="text-[#090939] text-xs font-black uppercase tracking-[0.2em]">Solutions</h3>
+        <ul class="space-y-3">
+          <li><a href="/collections/exterior" class="text-slate-500 hover:text-[#D12B0E] text-sm transition-colors">Exterior Systems</a></li>
+          <li><a href="/collections/interior" class="text-slate-500 hover:text-[#D12B0E] text-sm transition-colors">Interior Finishes</a></li>
+          <li><a href="/collections/roofing" class="text-slate-500 hover:text-[#D12B0E] text-sm transition-colors">Roof Coatings</a></li>
+          <li><a href="/collections/all" class="text-slate-500 hover:text-[#D12B0E] text-sm transition-colors">View All Products</a></li>
+        </ul>
+      </div>
+
+      <!-- Quick Links 2 -->
+      <div class="lg:col-span-2 space-y-6">
+        <h3 class="text-[#090939] text-xs font-black uppercase tracking-[0.2em]">Company</h3>
+        <ul class="space-y-3">
+          <li><a href="/pages/company" class="text-slate-500 hover:text-[#D12B0E] text-sm transition-colors">About Us</a></li>
+          <li><a href="/pages/case-studies" class="text-slate-500 hover:text-[#D12B0E] text-sm transition-colors">Case Studies</a></li>
+          <li><a href="/pages/distributors" class="text-slate-500 hover:text-[#D12B0E] text-sm transition-colors">Distributors</a></li>
+          <li><a href="/pages/contacts" class="text-slate-500 hover:text-[#D12B0E] text-sm transition-colors">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="lg:col-span-4 space-y-6">
+        <h3 class="text-[#090939] text-xs font-black uppercase tracking-[0.2em]">Stay Updated</h3>
+        <p class="text-slate-500 text-sm">Join our mailing list for technical updates and new product launches.</p>
+        <form action="/contact#footer-newsletter" method="post" class="relative group">
+          <input type="email" name="contact[email]" placeholder="your@email.com" class="w-full bg-slate-50 border border-gray-100 rounded-full px-6 py-4 text-sm focus:outline-none focus:ring-2 focus:ring-[#D12B0E]/20 transition-all">
+          <button type="submit" class="absolute right-2 top-2 bottom-2 bg-[#D12B0E] text-white px-6 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-black transition-all">
+            Join
+          </button>
+        </form>
+      </div>
+
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="pt-10 border-t border-gray-50 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex flex-wrap items-center justify-center md:justify-start gap-x-8 gap-y-4">
+        <p class="text-slate-400 text-xs font-medium">© {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.</p>
+        <ul class="flex gap-6">
+          <li><a href="/pages/licensing" class="text-slate-400 hover:text-[#090939] text-xs transition-colors">Licensing</a></li>
+          <li><a href="/pages/testing" class="text-slate-400 hover:text-[#090939] text-xs transition-colors">Testing</a></li>
+          <li><a href="/pages/contacts" class="text-slate-400 hover:text-[#090939] text-xs transition-colors">Support</a></li>
+        </ul>
+      </div>
+      
+      <!-- Payment Methods (Monochrome for aesthetics) -->
+      <div class="flex items-center gap-4 opacity-40 grayscale hover:opacity-100 transition-opacity">
+        <img src="{{ 'payment-visa.png' | asset_url }}" alt="Visa" class="h-4 w-auto">
+        <img src="{{ 'payment-mastercard.png' | asset_url }}" alt="Mastercard" class="h-4 w-auto">
+        <img src="{{ 'payment-paypal.png' | asset_url }}" alt="Paypal" class="h-4 w-auto">
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+

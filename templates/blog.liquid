@@ -1,0 +1,51 @@
+{% paginate blog.articles by 6 %}
+  <section class="therm-section therm-page-hero therm-panel">
+    <div class="therm-page-hero-grid">
+      <div class="therm-page-hero-copy">
+        <span class="therm-label">Journal</span>
+        {% if current_tags %}
+          <h1 class="therm-heading-lg">{{ blog.title }} / {{ current_tags.first }}</h1>
+        {% else %}
+          <h1 class="therm-heading-lg">{{ blog.title }}</h1>
+        {% endif %}
+        <p class="therm-subtitle">News, product updates, technical guidance, and project insight from Thermilate.</p>
+      </div>
+      <div>{% include 'search-bar' %}</div>
+    </div>
+  </section>
+
+  <section class="therm-section therm-grid cols-2">
+    {% for article in blog.articles %}
+      <article class="therm-card therm-article-card">
+        <a class="therm-media" href="{{ article.url }}">
+          {% if article.image %}
+            <img src="{{ article.image | img_url: '1024x1024' }}" alt="{{ article.title }}">
+          {% else %}
+            <img src="{{ 'slideshow_4.jpg' | asset_url }}" alt="{{ article.title }}">
+          {% endif %}
+        </a>
+        <div class="therm-card-body">
+          <span class="therm-badge">{{ article.published_at | date: '%b %d, %Y' }}</span>
+          <h2 class="therm-heading-md"><a href="{{ article.url }}">{{ article.title }}</a></h2>
+          <p>{{ article.excerpt_or_content | strip_html | truncatewords: 34 }}</p>
+          <div class="therm-mini-meta">
+            <span>By {{ article.author }}</span>
+            {% if blog.comments_enabled? %}
+              <span>{{ article.comments_count }} {{ article.comments_count | pluralize: 'comment', 'comments' }}</span>
+            {% endif %}
+          </div>
+          <a class="therm-link" href="{{ article.url }}">Read Article</a>
+        </div>
+      </article>
+    {% else %}
+      <div class="therm-card therm-empty-state" style="grid-column: 1 / -1;">
+        <h2 class="therm-heading-md">No articles available yet.</h2>
+        <p>Publish blog content in Shopify and it will appear here automatically.</p>
+      </div>
+    {% endfor %}
+  </section>
+
+  {% if paginate.pages > 1 %}
+    {% include 'pagination-page' %}
+  {% endif %}
+{% endpaginate %}
